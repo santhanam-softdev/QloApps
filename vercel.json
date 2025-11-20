@@ -8,12 +8,21 @@
   ],
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/(.*\\.php)$",
       "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.php"
     }
   ],
   "env": {
     "PHP_VERSION": "8.1"
+  },
+  "functions": {
+    "*.php": {
+      "runtime": "@vercel/php@2.0.0"
+    }
   }
 }
 
